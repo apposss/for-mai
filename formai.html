@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Mai ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comfortaa', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec 0%, #ffc2d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 35px 20px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            text-align: center;
+            border: 2px solid #ffb3c6;
+            position: relative;
+            min-height: 460px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 22px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #555;
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            width: 100%;
+            min-height: 180px;
+            justify-content: center;
+        }
+
+        button {
+            background: #ff7096;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 112, 150, 0.3);
+            width: 100%;
+            z-index: 2;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button.secondary {
+            background: #b5c2ca;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .runnable {
+            position: absolute;
+            width: calc(100% - 10px);
+            left: 5px;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #ff477e;
+        }
+
+        #run-all { top: 20px; }
+        #annoying-btn { position: absolute; bottom: 20px; left: 5px; width: calc(100% - 10px); }
+
+        .screen {
+            display: none;
+            width: 100%;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .emoji-animation {
+            font-size: 55px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        pre {
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1.2;
+            color: #ff477e;
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+            display: inline-block;
+            margin: 15px auto;
+            white-space: pre;
+            border: 1px dashed #ffb3c6;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="screen-start" class="screen active">
+            <div class="emoji-animation">🌸</div>
+            <h1>Mai's Special Surprise</h1>
+            <p>This mini-app was coded specially for the most wonderful woman in the world. Ready to start?</p>
+            <div class="btn-container" style="min-height: auto;">
+                <button onclick="nextScreen('screen-love')">Yes, let's start! ✨</button>
+            </div>
+        </div>
+
+        <div id="screen-love" class="screen">
+            <div class="emoji-animation">❤️</div>
+            <h1>Question 1:</h1>
+            <p>Do you love Arif? 🥰</p>
+            <div class="btn-container" style="min-height: 120px;">
+                <button onclick="nextScreen('screen-traits')">Yes, I do! 💕</button>
+                <button class="secondary" onclick="nextScreen('screen-sure-1')">No 🤫</button>
+            </div>
+        </div>
+
+        <div id="screen-sure-1" class="screen">
+            <div class="emoji-animation">🥺</div>
+            <h1>Are you sure?</h1>
+            <p>Wait... think about it again! Do you really not love him? 💔</p>
+            <div class="btn-container" style="min-height: 120px;">
+                <button onclick="nextScreen('screen-traits')">Okay, I do! 💕</button>
+                <button class="secondary" onclick="nextScreen('screen-sure-2')">Still no.. 😜</button>
+            </div>
+        </div>
+
+        <div id="screen-sure-2" class="screen">
+            <div class="emoji-animation">😤</div>
+            <h1>Error 404!</h1>
+            <p>"No" button is currently out of service. Please select the correct answer! 👑</p>
+            <div class="btn-container" style="min-height: 60px;">
+                <button onclick="nextScreen('screen-traits')">Yes, I love him! 😍</button>
+            </div>
+        </div>
+
+        <div id="screen-traits" class="screen">
+            <div class="emoji-animation">🤔</div>
+            <h1>Question 2:</h1>
+            <p>Why do you love Arif? ✨</p>
+            <div class="btn-container" id="container-traits">
+                <button id="run-all" class="runnable" onmouseover="runAway('run-all')" onclick="runAwayTouch(event, 'run-all')" ontouchstart="runAwayTouch(event, 'run-all')">Because he is cool, handsome and funny! 😎⚡</button>
+                <button id="annoying-btn" class="secondary" onclick="nextScreen('screen-thankyou')">He is just annoying 🙄</button>
+            </div>
+        </div>
+
+        <div id="screen-thankyou" class="screen">
+            <div class="emoji-animation">🥺💕</div>
+            <h1>Aww...</h1>
+            <p>Even though he is annoying sometimes, thank you for loving him... 💕</p>
+            <p style="font-weight: bold; color: #ff477e;">Now, choose your gift! 🎁</p>
+            <div class="btn-container" style="min-height: auto;">
+                <button onclick="triggerConfetti('screen-sunflower')">Sunflower 🌻</button>
+                <button class="secondary" onclick="triggerConfetti('screen-photo')">Photo 📸</button>
+            </div>
+        </div>
+
+        <div id="screen-sunflower" class="screen">
+            <div class="emoji-animation">🌻</div>
+            <h1>Your Sunflower!</h1>
+            <p>A beautiful flower for the most wonderful woman! ☀️</p>
+            <pre>
+          .-----.
+        /  _ _ _  \
+       |  (     )  |
+       |  (_____)  |
+        \         /
+          '-----'
+             |
+            \|/
+             |
+            /|
+           | |
+            </pre>
+            <hr style="border: 0; height: 1px; background: #ffb3c6; margin: 15px 0;">
+            <p style="color: #ff477e; font-weight: bold; font-size: 16px;">"You brighten his world! 💕"</p>
+        </div>
+
+        <div id="screen-photo" class="screen">
+            <div class="emoji-animation">🎉</div>
+            <h1>Your Special Photo!</h1>
+            <p>Always side by side, always together! 👑</p>
+            
+            <pre>
+         .---.               
+        / ~ ~ \               
+       )  *_* (          .---.
+        )  |  (          /|||||\
+       /|  |  |\        (  ^_^  )
+      / |  |  | \       / ▓▓▓ ▓ \
+     /  |  |  |  \     /  ▓▓▓▓▓  \
+        |  |  |       /   ▓▓▓▓▓   \
+       /    \             |||||
+      [__]  [__]          v   v
+            </pre>
+
+            <hr style="border: 0; height: 1px; background: #ffb3c6; margin: 15px 0;">
+            <p style="color: #ff477e; font-weight: bold; font-size: 16px;">
+                "Just a little piece of code to make you smile... You are the best! 💕"
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function triggerConfetti(nextScreenId) {
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#ff7096', '#ffb3c6', '#ff477e', '#ffe5ec', '#ffca3a']
+            });
+            setTimeout(() => {
+                nextScreen(nextScreenId);
+            }, 500);
+        }
+
+        function runAway(btnId) {
+            const btn = document.getElementById(btnId);
+            const container = document.getElementById('container-traits');
+            
+            const maxX = container.clientWidth - btn.clientWidth;
+            const maxY = container.clientHeight - btn.clientHeight;
+            
+            const randomX = Math.max(5, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(5, Math.floor(Math.random() * (maxY - 60)));
+            
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+        }
+
+        function runAwayTouch(e, btnId) {
+            if(e) e.preventDefault();
+            runAway(btnId);
+        }
+    </script>
+</body>
+</html>
